@@ -3,6 +3,19 @@
 Registro de lo que se verificó contra la API real y de las decisiones que cambian o precisan
 `docs/kmp-migration/`. La más reciente va arriba.
 
+## 2026-11-30 · Avisos de Play: fuentes y metadatos
+
+### D44. Todas las fuentes enlazadas y capturas de Play sin estrellas, montos ni puestos
+- Play objetó dos cosas en es-419: la descripción citaba solo recompensas.pe (afirmaciones engañosas) y la captura
+  03 (metadatos, "testimonios"). Play no dice qué elemento de la 03 falló; la hipótesis es el sello `S ★★★★`
+  ampliado junto a un rostro, que parece una reseña.
+- Fuentes: Ajustes suma el D. S. N.º 097-2025-PCM, la pantalla del régimen abre el decreto en El Peruano (antes, la
+  portada de recompensas.pe) y `SourceNote` enlaza recompensas.pe y gob.pe/mininter en Inicio, Ficha y Sobre.
+- Capturas de Play: `guion-play.json` + `capturas/android-2.0.3/`. iOS sigue con `guion.json`. Las de Play
+  anteriores quedan en `salida/play-2026-11-19/`. La 03 y la 05 usan `wm density` mayor para que el puesto y
+  "Califica la app" queden fuera del encuadre; las capturas no se retocan.
+- Descripción de la ficha: `docs/tienda-capturas/descripcion-play.md`.
+
 ## 2026-11-26 · Versión mínima del padrón
 
 ### D43. El manifest puede pedir un build mínimo y la app avisa "Actualiza la app"

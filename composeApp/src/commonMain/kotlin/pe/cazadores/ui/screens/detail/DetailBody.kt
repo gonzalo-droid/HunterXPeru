@@ -58,8 +58,8 @@ import pe.cazadores.resources.detail_position
 import pe.cazadores.resources.detail_position_rank
 import pe.cazadores.resources.detail_position_tied
 import pe.cazadores.resources.detail_position_tied_one
-import pe.cazadores.resources.source_note
 import pe.cazadores.resources.detail_unknown
+import pe.cazadores.ui.components.SourceNote
 import pe.cazadores.ui.components.CriminalPhoto
 import pe.cazadores.ui.components.WantedPoster
 import pe.cazadores.ui.components.OfflineBanner
@@ -134,7 +134,7 @@ internal fun DetailBody(content: DetailContent.Loaded, onOpenLegend: () -> Unit,
             style = Cz.type.caption,
             color = Cz.colors.inkMuted,
         )
-        Text(stringResource(Res.string.source_note), style = Cz.type.caption, color = Cz.colors.inkMuted)
+        SourceNote()
         AdBanner(AdPlacement.DETAIL_BANNER, Modifier.fillMaxWidth())
     }
 }

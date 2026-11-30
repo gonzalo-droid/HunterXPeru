@@ -57,6 +57,8 @@ import pe.cazadores.resources.settings_rate
 import pe.cazadores.resources.settings_regime
 import pe.cazadores.resources.settings_rewards_section
 import pe.cazadores.resources.settings_source
+import pe.cazadores.resources.settings_source_decree
+import pe.cazadores.resources.settings_source_decree_url
 import pe.cazadores.resources.settings_source_mininter
 import pe.cazadores.resources.settings_source_mininter_url
 import pe.cazadores.resources.settings_source_url
@@ -240,6 +242,13 @@ fun SettingsScreen(
                 CzIcons.ChevronRight,
                 onClick = { onOpenWeb(AppConfig.MININTER_URL) },
                 subtitle = stringResource(Res.string.settings_source_mininter_url),
+            )
+            Divider()
+            LinkRow(
+                stringResource(Res.string.settings_source_decree),
+                CzIcons.ChevronRight,
+                onClick = { onOpenWeb(AppConfig.DECREE_URL) },
+                subtitle = stringResource(Res.string.settings_source_decree_url),
             )
         }
 
