@@ -34,6 +34,9 @@ object AppConfig {
 
     const val SOURCE_URL = "https://recompensas.pe"
     const val MININTER_URL = "https://www.gob.pe/mininter"
+
+    /** D. S. N.º 097-2025-PCM (régimen especial por extorsión y sicariato), en el diario oficial. */
+    const val DECREE_URL = "https://busquedas.elperuano.pe/dispositivo/NL/2423580-1"
     const val DEEP_LINK_BASE = "cazadores://criminal/"
 
     const val PAGE_SIZE = 20

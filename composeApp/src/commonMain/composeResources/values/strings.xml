@@ -28,7 +28,7 @@
     <string name="danger_alto">Alto</string>
     <string name="danger_cd">Peligrosidad estimada: %1$s</string>
     <string name="call_line">Llamar %1$s</string>
-    <string name="source_note">App no oficial. Datos públicos del Programa de Recompensas del Ministerio del Interior. Verifica en recompensas.pe.</string>
+    <string name="source_note">App no oficial: no representa a ninguna entidad pública. Fuentes: Programa de Recompensas (recompensas.pe) y Ministerio del Interior (gob.pe/mininter).</string>
     <string name="ad_label">Anuncio</string>
 
     <!-- Buscar -->
@@ -157,6 +157,8 @@
     <string name="settings_source_url">https://recompensas.pe</string>
     <string name="settings_source_mininter">Ministerio del Interior</string>
     <string name="settings_source_mininter_url">https://www.gob.pe/mininter</string>
+    <string name="settings_source_decree">D. S. N.º 097-2025-PCM (El Peruano)</string>
+    <string name="settings_source_decree_url">https://busquedas.elperuano.pe/dispositivo/NL/2423580-1</string>
     <string name="settings_rate">Califica la app en la tienda</string>
     <string name="settings_about">App no oficial</string>
     <string name="settings_about_body">Cazadores Perú es una app independiente y no representa a ninguna entidad pública: no está afiliada al Ministerio del Interior ni a la Policía Nacional del Perú. Muestra datos públicos del Programa de Recompensas, que pueden cambiar sin aviso: verifica siempre en recompensas.pe. La recompensa la otorga el Estado tras validar la información.</string>
@@ -213,7 +215,7 @@
     <string name="regime_5_title">Coordinación institucional</string>
     <string name="regime_5_body">La DIRNIC de la PNP trabaja con la Comisión Evaluadora de Recompensas contra la Criminalidad.</string>
     <string name="regime_closing">Tu recompensa puede ser hasta S/ 500 000</string>
-    <string name="regime_open_official">Ver el comunicado oficial</string>
+    <string name="regime_open_official">Ver el decreto en El Peruano</string>
     <string name="regime_unofficial">Resumen hecho por una app no oficial. Lo que vale es el decreto y el Mininter.</string>
     <string name="report_safety">No te acerques a la persona.</string>
     <string name="settings_project">Sobre este proyecto</string>
@@ -224,7 +226,7 @@
     <string name="about_community_title">Una comunidad atenta</string>
     <string name="about_community_body">Queremos que mucha gente conozca estos rostros. Si alguien reconoce a una persona buscada, avisa a la línea gratuita y la Policía hace la captura. Nunca te acerques.</string>
     <string name="about_future_title">Hacia dónde vamos</string>
-    <string name="about_future_body">Queremos ser una fuente de datos al día y fáciles de consultar que ayude a ubicar más rápido a las personas buscadas. Los datos vienen directamente de la web oficial del Programa de Recompensas.</string>
+    <string name="about_future_body">Queremos ser una fuente de datos al día y fáciles de consultar que ayude a ubicar más rápido a las personas buscadas. Los datos vienen del Programa de Recompensas del Ministerio del Interior.</string>
     <string name="about_support_title">Cómo apoyar</string>
     <string name="about_support_body">Los anuncios ayudan al mantenimiento y crecimiento del proyecto. Compartir la app y los carteles también suma. Agradecemos cualquier comentario u observación para seguir mejorando.</string>
     <string name="about_share_app">Compartir la app</string>
