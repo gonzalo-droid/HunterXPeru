@@ -28,7 +28,7 @@
     <string name="danger_alto">Alto</string>
     <string name="danger_cd">Peligrosidad estimada: %1$s</string>
     <string name="call_line">Llamar %1$s</string>
-    <string name="source_note">App no oficial. Datos públicos del Programa de Recompensas del Ministerio del Interior. Verifica en recompensas.pe.</string>
+    <string name="source_note">App no oficial: no representa a ninguna entidad pública. Fuentes: Programa de Recompensas (recompensas.pe) y Ministerio del Interior (gob.pe/mininter).</string>
     <string name="ad_label">Anuncio</string>
 
     <!-- Buscar -->
@@ -94,7 +94,7 @@
     <string name="detail_source">Fuente: Programa de Recompensas (MININTER) · consultado %1$s</string>
     <string name="detail_report">Reportar por escrito</string>
     <string name="detail_not_found_title">Ficha no encontrada</string>
-    <string name="share_text">🚨 SE BUSCA: %1$s · 💰 %2$s\n📞 Si lo ves, llama gratis al %3$s. No te acerques.\n🔁 ¡Compártelo!\n\n📲 Cazadores Perú\n▶️ %4$s\n🍎 %5$s\n\nℹ️ App no oficial · Datos del Programa de Recompensas</string>
+    <string name="share_text">🚨 SE BUSCA: %1$s · 💰 %2$s\n📞 Si lo ves, llama gratis al %3$s. No te acerques.\n🔁 ¡Compártelo!\n\n📲 Descarga Cazadores Perú: %4$s\n\nℹ️ App no oficial · Datos del Programa de Recompensas</string>
     <string name="share_image_call">No te acerques · Llama gratis %1$s</string>
     <string name="share_image_disclaimer">Imagen no oficial · verifica en recompensas.pe</string>
 
@@ -136,6 +136,7 @@
     <string name="saved_removed">Cartel de %1$s quitado</string>
     <string name="undo">Deshacer</string>
     <string name="saved_remove_action">Quitar cartel</string>
+    <string name="saved_delisted">Ya no figura en el padrón</string>
     <string name="saved_remove_hint">Toca la X de un cartel para quitarlo.</string>
 
     <!-- Ajustes -->
@@ -151,12 +152,13 @@
     <string name="settings_privacy_policy">Política de privacidad</string>
     <string name="settings_terms">Términos de uso</string>
     <string name="settings_info_section">Información</string>
-    <string name="settings_source_title">Recompensas.pe</string>
     <string name="settings_sources_section">Fuentes oficiales</string>
     <string name="settings_source">Programa de Recompensas (MININTER)</string>
     <string name="settings_source_url">https://recompensas.pe</string>
     <string name="settings_source_mininter">Ministerio del Interior</string>
     <string name="settings_source_mininter_url">https://www.gob.pe/mininter</string>
+    <string name="settings_source_decree">D. S. N.º 097-2025-PCM (El Peruano)</string>
+    <string name="settings_source_decree_url">https://busquedas.elperuano.pe/dispositivo/NL/2423580-1</string>
     <string name="settings_rate">Califica la app en la tienda</string>
     <string name="settings_about">App no oficial</string>
     <string name="settings_about_body">Cazadores Perú es una app independiente y no representa a ninguna entidad pública: no está afiliada al Ministerio del Interior ni a la Policía Nacional del Perú. Muestra datos públicos del Programa de Recompensas, que pueden cambiar sin aviso: verifica siempre en recompensas.pe. La recompensa la otorga el Estado tras validar la información.</string>
@@ -213,7 +215,7 @@
     <string name="regime_5_title">Coordinación institucional</string>
     <string name="regime_5_body">La DIRNIC de la PNP trabaja con la Comisión Evaluadora de Recompensas contra la Criminalidad.</string>
     <string name="regime_closing">Tu recompensa puede ser hasta S/ 500 000</string>
-    <string name="regime_open_official">Ver el comunicado oficial</string>
+    <string name="regime_open_official">Ver el decreto en El Peruano</string>
     <string name="regime_unofficial">Resumen hecho por una app no oficial. Lo que vale es el decreto y el Mininter.</string>
     <string name="report_safety">No te acerques a la persona.</string>
     <string name="settings_project">Sobre este proyecto</string>
@@ -224,10 +226,24 @@
     <string name="about_community_title">Una comunidad atenta</string>
     <string name="about_community_body">Queremos que mucha gente conozca estos rostros. Si alguien reconoce a una persona buscada, avisa a la línea gratuita y la Policía hace la captura. Nunca te acerques.</string>
     <string name="about_future_title">Hacia dónde vamos</string>
-    <string name="about_future_body">Queremos ser una fuente de datos al día y fáciles de consultar que ayude a ubicar más rápido a las personas buscadas. Los datos vienen directamente de la web oficial del Programa de Recompensas.</string>
+    <string name="about_future_body">Queremos ser una fuente de datos al día y fáciles de consultar que ayude a ubicar más rápido a las personas buscadas. Los datos vienen del Programa de Recompensas del Ministerio del Interior.</string>
     <string name="about_support_title">Cómo apoyar</string>
     <string name="about_support_body">Los anuncios ayudan al mantenimiento y crecimiento del proyecto. Compartir la app y los carteles también suma. Agradecemos cualquier comentario u observación para seguir mejorando.</string>
     <string name="about_share_app">Compartir la app</string>
     <string name="about_rate">Calificar y comentar</string>
-    <string name="about_share_text">Cazadores Perú: consulta a las personas buscadas por el Programa de Recompensas y comparte sus carteles. Si todos estamos atentos, nadie se escapa.\n▶️ Android: %1$s\n🍎 iPhone: %2$s</string>
+    <string name="about_share_text">Cazadores Perú: consulta a las personas buscadas por el Programa de Recompensas y comparte sus carteles. Si todos estamos atentos, nadie se escapa.\n📲 Descárgala gratis: %1$s</string>
+    <string name="settings_contact">Contacto y reportar un problema</string>
+    <string name="settings_contact_subject">Cazadores Perú %1$s · consulta</string>
+    <string name="settings_contact_body">Cuéntanos qué pasó o qué te gustaría mejorar:\n\n\n—\nVersión: %1$s\nDispositivo: %2$s\nSistema: %3$s %4$s</string>
+    <string name="settings_debug_ads_off">Debug: anuncios apagados. Cierra y vuelve a abrir la app.</string>
+    <string name="settings_debug_ads_on">Debug: anuncios encendidos. Cierra y vuelve a abrir la app.</string>
+    <string name="settings_licenses">Licencias de código abierto</string>
+    <string name="licenses_title">Licencias de código abierto</string>
+    <string name="licenses_intro">Cazadores Perú está hecho con estas bibliotecas y fuentes. Toca una para ver su licencia.</string>
+    <string name="licenses_open_source">Código abierto</string>
+    <string name="licenses_third_party">SDK de terceros</string>
+    <string name="licenses_row_meta">%1$s · %2$s</string>
+    <string name="update_required_title">Actualiza la app</string>
+    <string name="update_required_body">El padrón de esta semana necesita una versión más nueva de Cazadores Perú. Actualízala para seguir viendo los datos al día.</string>
+    <string name="update_required_action">Ir a la tienda</string>
 </resources>

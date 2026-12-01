@@ -53,12 +53,6 @@ import pe.cazadores.ui.theme.CazadoresShapes
 import pe.cazadores.ui.theme.Cz
 import pe.cazadores.ui.theme.CzIcons
 
-/**
- * Enlace al comunicado oficial del régimen especial.
- * TODO: el enlace exacto al comunicado está pendiente del responsable del producto; por ahora, la portada.
- */
-const val SPECIAL_REGIME_URL = "https://recompensas.pe/"
-
 private data class Point(val title: StringResource, val body: StringResource)
 
 private val POINTS = listOf(
@@ -74,7 +68,7 @@ fun SpecialRegimeRoute(onBack: () -> Unit, actions: ExternalActions = koinInject
     SpecialRegimeScreen(
         onBack = onBack,
         onCall = { actions.dial(AppConfig.REPORT_PHONE_URI) },
-        onOpenOfficial = { actions.openUrl(SPECIAL_REGIME_URL) },
+        onOpenOfficial = { actions.openUrl(AppConfig.DECREE_URL) },
     )
 }
 

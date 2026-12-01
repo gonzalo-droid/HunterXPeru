@@ -56,7 +56,7 @@ import pe.cazadores.resources.home_title_count
 import pe.cazadores.resources.home_title_neutral
 import pe.cazadores.resources.home_top
 import pe.cazadores.resources.home_updated
-import pe.cazadores.resources.source_note
+import pe.cazadores.ui.components.SourceNote
 import pe.cazadores.ui.components.ErrorState
 import pe.cazadores.ui.components.OfflineBanner
 import pe.cazadores.ui.components.PosterGrid
@@ -116,7 +116,7 @@ fun HomeScreen(
                 else -> TopBoard(state.top, onSeeAll, onOpenDetail)
             }
             AdBanner(AdPlacement.HOME_BANNER, Modifier.fillMaxWidth())
-            Text(stringResource(Res.string.source_note), style = Cz.type.caption, color = Cz.colors.inkMuted)
+            SourceNote()
         }
     }
     // Franja fija bajo la barra de estado: los iconos claros siempre quedan sobre oscuro al desplazar.

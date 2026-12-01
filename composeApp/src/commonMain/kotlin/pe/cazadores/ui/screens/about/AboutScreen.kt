@@ -39,7 +39,7 @@ import pe.cazadores.resources.about_title
 import pe.cazadores.resources.about_why_body
 import pe.cazadores.resources.about_why_title
 import pe.cazadores.resources.back
-import pe.cazadores.resources.source_note
+import pe.cazadores.ui.components.SourceNote
 import pe.cazadores.ui.components.BrandMark
 import pe.cazadores.ui.components.PrimaryButton
 import pe.cazadores.ui.components.SecondaryButton
@@ -59,7 +59,7 @@ private val BLOCKS = listOf(
 
 @Composable
 fun AboutRoute(onBack: () -> Unit, actions: ExternalActions = koinInject()) {
-    val shareText = stringResource(Res.string.about_share_text, AppConfig.PLAY_STORE_URL, AppConfig.APP_STORE_URL)
+    val shareText = stringResource(Res.string.about_share_text, AppConfig.DOWNLOAD_URL)
     AboutScreen(
         onBack = onBack,
         onShareApp = { actions.share(shareText) },
@@ -139,7 +139,7 @@ fun AboutScreen(onBack: () -> Unit, onShareApp: () -> Unit, onRate: () -> Unit) 
                     )
                 }
 
-                Text(stringResource(Res.string.source_note), style = Cz.type.caption, color = Cz.colors.inkMuted)
+                SourceNote()
             }
         }
     }
