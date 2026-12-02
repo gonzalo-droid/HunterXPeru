@@ -2,44 +2,40 @@
 
 Mejoras detectadas que quedaron para después. Las decisiones tomadas van en `DECISIONES.md`.
 
-## Antes de publicar la 2.0.3 (PR 12, `release/2.0.3` → `main`)
+## Después de publicar la 2.0.3
 
-- **Detectado:** 2026-11-25, al abrir el PR de la release y en la auditoría contra la base
-  (`docs/auditorias/2026-11-25-base-kmp.md`). Los IDs son los de la base.
-- Probar a mano el release de Android (R8) y de iOS: claro, oscuro, letra grande y modo avión, más una pasada
-  con TalkBack y VoiceOver por el flujo principal (PUB-02, A11Y-04). Probar también negar el permiso de fotos
-  y ATT (PERM-02).
-- **Política de privacidad (PRIV-03, CRA-06): resuelto el 2026-11-27.** Publicada con fecha 27-11 (neko-dojo #41):
-  Crashlytics, copia de seguridad del sistema (D41), navegador integrado (D42) y datos del correo de contacto.
-- **Data safety y privacidad de App Store (PUB-10, PUB-12):** declarar Crashlytics como dice D38 ("A mano, antes
-  de subir"). Es en las consolas.
-- **`CHANGELOG.md`:** poner la fecha de la 2.0.3 (y de la 2.0.2) al publicar.
-- **Medidas (PERF-01):** anotar en `DECISIONES.md` el tamaño del AAB y del IPA, el arranque en frío y los datos
-  de la primera apertura de la 2.0.3.
-- **Migración de Room v2 → v3:** probada el 2026-11-27 en el simulador de iOS (build de la 2.0.2 desde `5a9fbc7`,
-  cartel guardado con Maestro, 2.0.3 instalada encima: el cartel sigue). En Android se guardó el cartel en la 2.0.2
-  y la 2.0.3 se instaló encima, pero el equipo se saturó antes de comprobarlo: repetir en Android. Las pruebas en el
-  emulador necesitan el equipo libre (el 2026-11-27 la carga pasó de 600 con cuatro simuladores y otra compilación).
-- Correr `.maestro/smoke-guardar.yaml` en Android con el argumento `disableAds`. En iOS pasa desde el 2026-11-27
-  (el selector usa la descripción "Recompensa: …" y `tapOn: "Volver"` en vez de `back`).
-- **Probar en Android lo del 2026-11-26** (el emulador se cayó y solo se vio en iOS): filas Contacto y Licencias, el
-  correo de contacto con sus datos, Custom Tabs para las fuentes oficiales, `adb shell am start --ez disableAds true`
-  y 7 toques en la versión, y el respaldo con `adb shell bmgr backupnow com.nekodojo.peruxhunter`.
-- **Compartir con el enlace único:** en los dos sistemas, compartir un cartel y "Compartir la app", y abrir
-  `nekodojo.app/apps/peruxhunter/download` desde el mensaje: en iPhone debe abrir el App Store; en Android, la
-  landing hasta que la app esté en Play. Solo se probó con `curl`.
-- Build de tienda con `ADS_ENABLED=true` en `local.properties`.
-- **Al publicar en Google Play:** poner la URL de la ficha en `stores` (`src/content/apps.ts` de `neko-dojo`)
+- **Publicada el 2026-12-01** en App Store (Perú, 20:14) y Google Play (primera ficha pública). PR 12 unido a
+  `main`, tag `v2.0.3`, fechas en `CHANGELOG.md`. La 2.0.2 nunca llegó a tiendas: no lleva tag (GIT-01 cerrado).
+- **Con fecha límite:**
+  - **Estado de comerciante en Play Console antes del 2027-02-01** (aviso del 5 nov). Lo declara el dueño de
+    la cuenta.
+  - **Clasificación por edad en App Store Connect antes del 2027-01-15:** responder las preguntas nuevas.
+- **Ahora que la app está en Play:** poner la URL de la ficha en `stores` (`src/content/apps.ts` de `neko-dojo`)
   para que `/apps/peruxhunter/download` mande Android a Play y la landing deje de decir "llega pronto". La app no
   se toca.
-- Al unir: merge normal (sin squash), tag `v2.0.3` y, si la 2.0.2 está publicada, tag `v2.0.2` en `5a9fbc7`.
+- **Próxima versión de iOS:** capturas nuevas (dicen 649 y la app muestra 677) y el decreto de El Peruano en la
+  descripción; las notas para el revisor siguen sin cambios.
+- **Data safety de Play (PUB-10):** confirmar que declara Crashlytics como dice D38. App Store ya declara datos
+  de fallos (PUB-12).
+- **Pruebas que no se hicieron antes de publicar:**
+  - Release de Android (R8) y de iOS a mano: claro, oscuro, letra grande, modo avión, TalkBack y VoiceOver por el
+    flujo principal (PUB-02, A11Y-04), y negar el permiso de fotos y ATT (PERM-02).
+  - Migración de Room v2 → v3 en Android (en iOS pasó el 2026-11-27). En tienda, iOS saltó de la 2.0.1 a la
+    2.0.3; ese salto exacto no se probó.
+  - `.maestro/smoke-guardar.yaml` en Android con `disableAds` (en iOS pasa).
+  - Lo del 2026-11-26 en Android: filas Contacto y Licencias, Custom Tabs, `disableAds` y 7 toques en la
+    versión, y el respaldo con `adb shell bmgr backupnow com.nekodojo.peruxhunter`.
+  - Enlace único al compartir (`nekodojo.app/apps/peruxhunter/download`) desde un mensaje en los dos sistemas.
+- **Medidas (PERF-01):** anotar en `DECISIONES.md` el tamaño del AAB y del IPA, el arranque en frío y los datos
+  de la primera apertura.
+- **Upload de iOS:** faltan los dSYM de `GoogleMobileAds` y `UserMessagingPlatform` (aviso, no bloquea).
 - Checkout principal: `docs/BASE-CONOCIMIENTO-KMP.md` tiene sin commit el puntero a la skill `base-kmp-audit`
   (se decidió no versionarlo). Guardarlo o descartarlo antes de cambiar a `main`, o el checkout se detiene.
 
 ## Auditoría contra la base (2026-11-25)
 
 - **Detectado:** primera auditoría con la Parte 7 de la base (`docs/auditorias/2026-11-25-base-kmp.md`). Lo
-  urgente quedó en "Antes de publicar la 2.0.3".
+  urgente quedó en "Después de publicar la 2.0.3".
 - **Resuelto el 2026-11-27:**
   - A11Y-03 revisado en el código: todo lo tocable mide al menos 48 dp (`CazadoresDimens.touchTarget`,
     `TextAction`, `IconButton`, filas de 56 dp). No se midió en pantalla con Accessibility Scanner.
@@ -64,7 +60,6 @@ Mejoras detectadas que quedaron para después. Las decisiones tomadas van en `DE
     contraseña, la `.p8` de App Store Connect, `google-services.json`, `GoogleService-Info.plist` y los IDs de
     AdMob; referenciarlo en `CLAUDE.md`.
   - **Confirmar Play App Signing (SEC-03)** en Play Console.
-  - **Tag `v2.0.2` (GIT-01):** ver "Antes de publicar la 2.0.3".
 
 ## Revisión de arquitectura (2026-11-25)
 
@@ -83,7 +78,7 @@ Mejoras detectadas que quedaron para después. Las decisiones tomadas van en `DE
 - **Sigue pendiente:**
   - **Sin CI en la nube.** Hay hook `pre-push` local (CI-01). Si se suma CI, que corra solo en PRs a
     `release/**` (CI-02).
-  - Maestro en Android con `disableAds`: ver "Antes de publicar la 2.0.3".
+  - Maestro en Android con `disableAds`: ver "Después de publicar la 2.0.3".
 
 ## iPad (retirado de la 2.0.3)
 
