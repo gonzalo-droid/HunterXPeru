@@ -31,3 +31,13 @@ docs/tienda-capturas/salida/
 # Firebase (D38): se descargan de la consola
 androidApp/google-services.json
 iosApp/iosApp/GoogleService-Info.plist
+
+# Binarios y cachés que nunca van al repo, estén donde estén
+*.apk
+*.aab
+*.ipa
+*.xcarchive/
+*.dSYM/
+*.dSYM.zip
+mapping.txt
+.ruff_cache/
