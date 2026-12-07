@@ -2,6 +2,23 @@
 
 Mejoras detectadas que quedaron para después. Las decisiones tomadas van en `DECISIONES.md`.
 
+## Pruebas de la 2.0.4 (2026-12-07, debug de Android)
+
+- **Pasaron:**
+  - Room v2 → v3: se guardó un cartel con la 2.0.2 (versionCode 8), se instaló la 2.0.4 encima y el cartel
+    sigue en Carteles, sin cierres.
+  - `.maestro/smoke-guardar.yaml` en Android con `disableAds` y `clearState`.
+  - Tablet en horizontal (Pixel Tablet, API 37, 2560×1600; TIE-04): Android ignora el `portrait` y la app
+    ocupa la pantalla. Se ve estirada (listas y ficha a todo el ancho) pero nada se corta ni se rompe. No hace
+    falta retomar TAB-01 para publicar.
+  - Accesibilidad en Inicio, Buscar, Ficha, Carteles y Ajustes (teléfono y tablet, letra 2.0 y modo oscuro):
+    ningún elemento tocable sin etiqueta y todos miden al menos 48 dp (árbol de `uiautomator`). Ajustes pasa
+    el selector de tema a lista con letra grande. TalkBack no se escuchó: solo se revisaron las etiquetas.
+- **Fallo encontrado y arreglado (venía de la 2.0.3):** Inicio no se actualizaba si el padrón nuevo llegaba
+  con la app abierta (en la tablet decía "649 · Act. 17/11" y Buscar, 703). `HomeViewModel` ahora recarga con
+  cada versión nueva (`ObservePadronVersionUseCase`). Probado con un padrón viejo puesto a mano en la base: Inicio
+  pasó de "Act. 17/11" a "Act. 06/12" a los 4 s, sin reabrir.
+
 ## Después de publicar la 2.0.3
 
 - **Publicada el 2026-12-01** en App Store (Perú, 20:14) y Google Play (primera ficha pública). PR 12 unido a
@@ -18,11 +35,10 @@ Mejoras detectadas que quedaron para después. Las decisiones tomadas van en `DE
 - **Data safety de Play (PUB-10):** confirmar que declara Crashlytics como dice D38. App Store ya declara datos
   de fallos (PUB-12).
 - **Pruebas que no se hicieron antes de publicar:**
-  - Release de Android (R8) y de iOS a mano: claro, oscuro, letra grande, modo avión, TalkBack y VoiceOver por el
-    flujo principal (PUB-02, A11Y-04), y negar el permiso de fotos y ATT (PERM-02).
-  - Migración de Room v2 → v3 en Android (en iOS pasó el 2026-11-27). En tienda, iOS saltó de la 2.0.1 a la
-    2.0.3; ese salto exacto no se probó.
-  - `.maestro/smoke-guardar.yaml` en Android con `disableAds` (en iOS pasa).
+  - Release de Android (R8) y de iOS a mano: modo avión, TalkBack y VoiceOver de oído por el flujo principal
+    (PUB-02, A11Y-04), y negar el permiso de fotos y ATT (PERM-02). Claro, oscuro y letra grande en debug de
+    Android pasaron el 2026-12-07 (ver abajo).
+  - En tienda, iOS saltó de la 2.0.1 a la 2.0.3; ese salto exacto no se probó.
   - Lo del 2026-11-26 en Android: filas Contacto y Licencias, Custom Tabs, `disableAds` y 7 toques en la
     versión, y el respaldo con `adb shell bmgr backupnow com.nekodojo.peruxhunter`.
   - Enlace único al compartir (`nekodojo.app/apps/peruxhunter/download`) desde un mensaje en los dos sistemas.
@@ -53,9 +69,8 @@ Mejoras detectadas que quedaron para después. Las decisiones tomadas van en `DE
   - AJU-04/NEK-02 un solo enlace al compartir: `AppConfig.DOWNLOAD_URL` = `nekodojo.app/apps/peruxhunter/download`,
     que redirige según el dispositivo (neko-dojo #35, en producción).
 - **Sigue pendiente:**
-  - **Tablets Android (TIE-04):** con `targetSdk 36`, Android 16 ignora `screenOrientation="portrait"` en
-    pantallas de 600 dp o más. Probar en un emulador de tablet en horizontal; si se ve mal, retomar el diseño por
-    ancho (TAB-01) de `feat/ipad-adaptativo` sin declarar iPad.
+  - **Tablets Android (TIE-04):** probado el 2026-12-07 (ver "Pruebas de la 2.0.4"): funciona estirada. El
+    diseño por ancho (TAB-01) de `feat/ipad-adaptativo` queda como mejora, sin declarar iPad.
   - **Respaldo de llaves (SEC-04):** anotar en un lugar privado dónde están la keystore de subida y su
     contraseña, la `.p8` de App Store Connect, `google-services.json`, `GoogleService-Info.plist` y los IDs de
     AdMob; referenciarlo en `CLAUDE.md`.

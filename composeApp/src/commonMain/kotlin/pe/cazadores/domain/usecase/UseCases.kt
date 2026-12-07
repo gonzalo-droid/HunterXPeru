@@ -56,6 +56,11 @@ class GetHomeStatsUseCase(private val repository: CriminalRepository) {
     suspend operator fun invoke(): AppResult<HomeStats> = repository.homeStats()
 }
 
+/** Versión del padrón cargado: emite de nuevo cuando llega uno nuevo con la app abierta. Sin padrón no emite. */
+class ObservePadronVersionUseCase(private val versions: Flow<Int>) {
+    operator fun invoke(): Flow<Int> = versions
+}
+
 class GetCatalogsUseCase(private val repository: CatalogRepository) {
     suspend operator fun invoke(): Catalogs = repository.catalogs()
 }

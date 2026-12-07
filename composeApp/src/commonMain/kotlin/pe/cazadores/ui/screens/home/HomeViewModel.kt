@@ -6,6 +6,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import pe.cazadores.core.result.AppResult
@@ -15,6 +16,7 @@ import pe.cazadores.domain.model.HomeStats
 import pe.cazadores.domain.repository.TimeProvider
 import pe.cazadores.domain.usecase.GetHomeStatsUseCase
 import pe.cazadores.domain.usecase.GetTopWantedUseCase
+import pe.cazadores.domain.usecase.ObservePadronVersionUseCase
 
 data class HomeUiState(
     val isLoading: Boolean = true,
@@ -31,12 +33,15 @@ class HomeViewModel(
     private val getTop: GetTopWantedUseCase,
     private val getStats: GetHomeStatsUseCase,
     private val time: TimeProvider,
+    private val padronVersion: ObservePadronVersionUseCase,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(HomeUiState())
     val state: StateFlow<HomeUiState> = _state.asStateFlow()
 
     init {
+        // Se suscribe antes de cargar: la primera versión es la que lee load(); las siguientes son padrones nuevos.
+        viewModelScope.launch { padronVersion().drop(1).collect { load() } }
         load()
     }
 

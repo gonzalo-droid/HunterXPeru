@@ -3,6 +3,9 @@ package pe.cazadores.ui.screens
 import app.cash.turbine.test
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -22,6 +25,7 @@ import pe.cazadores.domain.usecase.GetHomeStatsUseCase
 import pe.cazadores.domain.usecase.GetTopWantedUseCase
 import pe.cazadores.domain.usecase.IsFavoriteUseCase
 import pe.cazadores.domain.usecase.ObserveFavoritesUseCase
+import pe.cazadores.domain.usecase.ObservePadronVersionUseCase
 import pe.cazadores.domain.usecase.SearchCriminalsUseCase
 import pe.cazadores.domain.usecase.ToggleFavoriteUseCase
 import pe.cazadores.testing.FakeCatalogRepository
@@ -169,8 +173,20 @@ class ViewModelsTest {
         }
     }
 
-    private fun homeVm(time: TimeProvider = TimeProvider { 42 }) =
-        HomeViewModel(GetTopWantedUseCase(criminals), GetHomeStatsUseCase(criminals), time)
+    private fun homeVm(time: TimeProvider = TimeProvider { 42 }, padron: Flow<Int> = emptyFlow()) =
+        HomeViewModel(GetTopWantedUseCase(criminals), GetHomeStatsUseCase(criminals), time, ObservePadronVersionUseCase(padron))
+
+    @Test fun homeReloadsWhenANewPadronArrives() = runTest(dispatcher) {
+        val padron = MutableStateFlow(1)
+        val vm = homeVm(padron = padron)
+        advanceUntilIdle()
+        assertEquals(1, criminals.topLimits.size, "La versión que ya había no recarga")
+        criminals.topResult = AppResult.Success(listOf(criminal("NUEVO")))
+        padron.value = 2
+        advanceUntilIdle()
+        assertEquals(2, criminals.topLimits.size)
+        assertEquals(listOf("NUEVO"), vm.state.value.top.map { it.hash })
+    }
 
     @Test fun homeCapsMostWantedToSix() = runTest(dispatcher) {
         criminals.topResult = AppResult.Success(List(10) { criminal("T$it") })
