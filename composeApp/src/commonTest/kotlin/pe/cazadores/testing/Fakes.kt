@@ -14,6 +14,8 @@ import pe.cazadores.domain.repository.CatalogRepository
 import pe.cazadores.domain.repository.CriminalRepository
 import pe.cazadores.domain.model.ThemeMode
 import pe.cazadores.domain.repository.FavoritesRepository
+import pe.cazadores.domain.repository.ReviewRepository
+import pe.cazadores.domain.repository.ReviewStats
 import pe.cazadores.domain.repository.SettingsRepository
 
 fun criminal(hash: String, name: String = "PERSONA $hash", crimes: List<String> = listOf("EXTORSION")) =
@@ -70,4 +72,14 @@ class FakeSettingsRepository : SettingsRepository {
     override val themeMode: Flow<ThemeMode> = MutableStateFlow(ThemeMode.SYSTEM)
     override suspend fun completeOnboarding() = Unit
     override suspend fun setThemeMode(mode: ThemeMode) = Unit
+}
+
+class FakeReviewRepository(var stats: ReviewStats = ReviewStats(firstOpenAt = null, lastAskedAt = null)) : ReviewRepository {
+    override suspend fun stats() = stats
+    override suspend fun markFirstOpen(nowMillis: Long) {
+        if (stats.firstOpenAt == null) stats = stats.copy(firstOpenAt = nowMillis)
+    }
+    override suspend fun markAsked(nowMillis: Long) {
+        stats = stats.copy(lastAskedAt = nowMillis)
+    }
 }

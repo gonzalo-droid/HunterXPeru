@@ -9,6 +9,9 @@ su alias del version catalog (`room-version de 2.8.4 a 2.8.5`).
 
 ## [Unreleased]
 
+### Added
+- Al tener tres carteles guardados (y con 2 días de uso) se pide la reseña con la ventana nativa de App Store o Google Play, como mucho una vez cada 120 días y nunca justo después de un anuncio
+
 ## [2.0.3] - 2026-12-01
 
 ### Added

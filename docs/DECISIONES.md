@@ -3,6 +3,22 @@
 Registro de lo que se verificó contra la API real y de las decisiones que cambian o precisan
 `docs/kmp-migration/`. La más reciente va arriba.
 
+## 2026-12-07 · Pedido de reseña en la tienda
+
+### D45. Reseña nativa al guardar el 3.er cartel
+- Las fichas tienen 0 calificaciones en Play y 1 en App Store (evaluación ASO del 2026-12-05). Se usa la ventana
+  nativa: Play In-App Review (`com.google.android.play:review`) y `SKStoreReviewController.requestReviewInScene`.
+  Nada de pregunta previa ("¿te gusta?") ni premio por calificar: Apple lo prohíbe y Google lo desaconseja.
+- Cuándo (`ReviewPolicy`): al guardar desde la Ficha, con 3 carteles guardados (los que hay, no los toques: guardar
+  y quitar el mismo no suma), 2 días desde la primera apertura (se anota al arrancar; quien actualiza desde la 2.0.3
+  empieza a contar ahí), sin anuncio bonificado en la sesión y como mucho una vez cada 120 días. Se pide 1 s después
+  del aviso "Guardado", y recién al pedirla se anota (si se sale antes de la Ficha, no se pierde el turno).
+- "Sesión" = mientras viva el proceso; en Android puede durar días. Se acepta: solo retrasa el pedido.
+- No se pide al compartir: compartir pasa por el anuncio bonificado (D33) y saca a la persona de la app.
+- La tienda decide si la muestra y no avisa: se anota "pedida", no "mostrada". Apple la muestra como mucho 3 veces
+  al año; en TestFlight nunca, en debug siempre. En Android solo aparece con la app instalada desde Play.
+- Los números son criterio, no datos: revisarlos cuando haya calificaciones que medir.
+
 ## 2026-11-30 · Avisos de Play: fuentes y metadatos
 
 ### D44. Todas las fuentes enlazadas y capturas de Play sin estrellas, montos ni puestos
