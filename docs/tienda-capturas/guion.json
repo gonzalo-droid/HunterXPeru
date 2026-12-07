@@ -1,0 +1,119 @@
+{
+  "app": "Cazadores Perú",
+  "tiendas": [
+    "play",
+    "ios"
+  ],
+  "aviso": "App no oficial · datos públicos del MININTER",
+  "marca": {
+    "claro": "#EFE4CC",
+    "oscuro": "#16181B",
+    "acento": "#B4121B",
+    "acentoSobreOscuro": "#E5484D",
+    "detalle": "#F2B93B",
+    "fuenteTitulo": "../../composeApp/src/commonMain/composeResources/font/archivo.ttf",
+    "fuenteEtiqueta": "../../composeApp/src/commonMain/composeResources/font/ibm_plex_mono_semibold.ttf",
+    "icono": "../brand/ios_app_icon_1024.png"
+  },
+  "laminas": [
+    {
+      "tipo": "portada",
+      "fondo": "oscuro",
+      "etiqueta": "01 · Inicio",
+      "titular": "Los *649*\nmás buscados.",
+      "sub": "El padrón público, cada semana.",
+      "aviso": true,
+      "captura": {
+        "play": "capturas/android/02-inicio.png",
+        "ios": "capturas/ios/02-inicio.png"
+      }
+    },
+    {
+      "tipo": "dos-telefonos",
+      "etiqueta": "02 · Buscar",
+      "titular": "Busca por\n*delito o región*.",
+      "sub": "Departamento, provincia y tipo de delito.",
+      "captura": {
+        "play": "capturas/android/04-filtros.png",
+        "ios": "capturas/ios/04-filtros.png"
+      },
+      "captura2": {
+        "play": "capturas/android/03-buscar.png",
+        "ios": "capturas/ios/03-buscar.png"
+      }
+    },
+    {
+      "tipo": "destacado",
+      "etiqueta": "03 · Ficha",
+      "titular": "Hasta *S/ 500 000*\nde recompensa.",
+      "sub": "Con delitos y nivel de peligrosidad.",
+      "captura": {
+        "play": "capturas/android/06-ficha.png",
+        "ios": "capturas/ios/06-ficha.png"
+      },
+      "zona": {
+        "play": [
+          280,
+          1820,
+          720,
+          130
+        ],
+        "ios": [
+          300,
+          1850,
+          720,
+          125
+        ]
+      }
+    },
+    {
+      "tipo": "telefono-abajo",
+      "fondo": "oscuro",
+      "etiqueta": "04 · Informa",
+      "titular": "Informa\n*sin acercarte*.",
+      "sub": "Línea gratuita 0-800-40-007. Puede ser anónimo.",
+      "captura": {
+        "play": "capturas/android/07-reportar.png",
+        "ios": "capturas/ios/07-reportar.png"
+      }
+    },
+    {
+      "tipo": "telefono-arriba",
+      "etiqueta": "05 · Mis carteles",
+      "titular": "Guarda\n*tus carteles*.",
+      "sub": "Tenlos a mano para volver a verlos.",
+      "captura": {
+        "play": "capturas/android/08-carteles.png",
+        "ios": "capturas/ios/08-carteles.png"
+      }
+    },
+    {
+      "tipo": "lista",
+      "fondo": "acento",
+      "titular": "Todos\nvigilantes,\n*nadie se\nesconderá.*",
+      "aviso": true,
+      "items": [
+        "Datos públicos",
+        "Padrón semanal",
+        "Sin conexión",
+        "Modo oscuro"
+      ]
+    }
+  ],
+  "grafico": {
+    "titular": "Cazadores *Perú*",
+    "sub": "Los más buscados, en tu bolsillo."
+  },
+  "tamanos": {
+    "ios": [
+      [
+        1206,
+        2622
+      ],
+      [
+        1320,
+        2868
+      ]
+    ]
+  }
+}

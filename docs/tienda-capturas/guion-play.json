@@ -1,7 +1,8 @@
 {
   "app": "Cazadores Perú",
   "tiendas": [
-    "play"
+    "play",
+    "ios"
   ],
   "aviso": "App no oficial · datos públicos del MININTER",
   "marca": {
@@ -23,7 +24,8 @@
       "sub": "Programa de Recompensas del Mininter.",
       "aviso": true,
       "captura": {
-        "play": "capturas/android-2.0.3/01-onboarding.png"
+        "play": "capturas/android-2.0.3/01-onboarding.png",
+        "ios": "capturas/ios-2.0.4/01-onboarding.png"
       }
     },
     {
@@ -32,7 +34,8 @@
       "titular": "Busca por\n*delito o región*.",
       "sub": "Departamento, provincia y tipo de delito.",
       "captura": {
-        "play": "capturas/android-2.0.3/02-filtros.png"
+        "play": "capturas/android-2.0.3/02-filtros.png",
+        "ios": "capturas/ios-2.0.4/02-filtros.png"
       }
     },
     {
@@ -41,7 +44,8 @@
       "titular": "Revisa\n*la ficha pública*.",
       "sub": "Ubicación, qué hacer y fuentes.",
       "captura": {
-        "play": "capturas/android-2.0.3/03-ficha.png"
+        "play": "capturas/android-2.0.3/03-ficha.png",
+        "ios": "capturas/ios-2.0.4/03-ficha.png"
       }
     },
     {
@@ -51,7 +55,8 @@
       "titular": "Informa\n*sin acercarte*.",
       "sub": "Línea gratuita 0-800-40-007. Puede ser anónimo.",
       "captura": {
-        "play": "capturas/android-2.0.3/04-reportar.png"
+        "play": "capturas/android-2.0.3/04-reportar.png",
+        "ios": "capturas/ios-2.0.4/04-reportar.png"
       }
     },
     {
@@ -60,7 +65,8 @@
       "titular": "Verifica en\n*la fuente oficial*.",
       "sub": "Cada fuente, con su enlace.",
       "captura": {
-        "play": "capturas/android-2.0.3/05-fuentes.png"
+        "play": "capturas/android-2.0.3/05-fuentes.png",
+        "ios": "capturas/ios-2.0.4/05-fuentes.png"
       }
     },
     {
@@ -79,5 +85,17 @@
   "grafico": {
     "titular": "Cazadores *Perú*",
     "sub": "El padrón público, en tu bolsillo."
+  },
+  "tamanos": {
+    "ios": [
+      [
+        1206,
+        2622
+      ],
+      [
+        1320,
+        2868
+      ]
+    ]
   }
 }
