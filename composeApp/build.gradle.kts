@@ -115,6 +115,7 @@ kotlin {
             implementation(libs.androidx.activity.compose)
             implementation(libs.play.services.ads)
             implementation(libs.ump)
+            implementation(libs.play.review)
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
