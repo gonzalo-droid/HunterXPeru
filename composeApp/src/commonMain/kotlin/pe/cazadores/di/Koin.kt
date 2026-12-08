@@ -3,6 +3,9 @@ package pe.cazadores.di
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.koin.core.context.startKoin
 import org.koin.core.module.Module
@@ -37,6 +40,7 @@ import pe.cazadores.domain.usecase.GetCatalogsUseCase
 import pe.cazadores.domain.usecase.GetCriminalDetailUseCase
 import pe.cazadores.domain.usecase.GetRewardPositionUseCase
 import pe.cazadores.domain.usecase.GetHomeStatsUseCase
+import pe.cazadores.domain.usecase.ObservePadronVersionUseCase
 import pe.cazadores.domain.usecase.GetTopWantedUseCase
 import pe.cazadores.domain.usecase.IsFavoriteUseCase
 import pe.cazadores.domain.usecase.ObserveFavoritesUseCase
@@ -93,6 +97,7 @@ val domainModule = module {
     factory { GetCriminalDetailUseCase(get(), get()) }
     factory { GetRewardPositionUseCase(get()) }
     factory { GetHomeStatsUseCase(get()) }
+    factory { ObservePadronVersionUseCase(get<PadronStore>().updates.filterNotNull().map { it.version }.distinctUntilChanged()) }
     factory { GetCatalogsUseCase(get()) }
     factory { ObserveFavoritesUseCase(get()) }
     factory { IsFavoriteUseCase(get()) }
