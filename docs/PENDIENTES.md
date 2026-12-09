@@ -23,10 +23,10 @@ Mejoras detectadas que quedaron para después. Las decisiones tomadas van en `DE
 
 - **Publicada el 2026-12-01** en App Store (Perú, 20:14) y Google Play (primera ficha pública). PR 12 unido a
   `main`, tag `v2.0.3`, fechas en `CHANGELOG.md`. La 2.0.2 nunca llegó a tiendas: no lleva tag (GIT-01 cerrado).
-- **Con fecha límite:**
-  - **Estado de comerciante en Play Console antes del 2027-02-01** (aviso del 5 nov). Lo declara el dueño de
-    la cuenta.
-  - **Clasificación por edad en App Store Connect antes del 2027-01-15:** responder las preguntas nuevas.
+- **Con fecha límite (cerrado el 2026-12-08):**
+  - Estado de comerciante en Play Console: la cuenta ya figura como "Comerciante" en Detalles de la cuenta.
+  - Clasificación por edad en App Store Connect: "Ubicación compartida" y "Citas y relaciones" respondidas
+    con No; sigue en 13+.
 - **Ahora que la app está en Play:** poner la URL de la ficha en `stores` (`src/content/apps.ts` de `neko-dojo`)
   para que `/apps/peruxhunter/download` mande Android a Play y la landing deje de decir "llega pronto". La app no
   se toca.
