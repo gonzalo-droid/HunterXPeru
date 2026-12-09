@@ -2,9 +2,11 @@ package pe.cazadores.ui.screens.detail
 
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import pe.cazadores.platform.encodePng
 import pe.cazadores.ads.AdsController
+import pe.cazadores.ads.RewardedOutcome
 import pe.cazadores.ads.allowsShare
 import pe.cazadores.ads.showRewardedForShare
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -42,6 +44,7 @@ import pe.cazadores.resources.share_text
 import pe.cazadores.ui.components.ErrorState
 import pe.cazadores.ui.components.MessageState
 import pe.cazadores.ui.components.SecondaryButton
+import pe.cazadores.ui.components.rememberStoreReviewRequester
 import pe.cazadores.ui.theme.Cz
 import pe.cazadores.ui.screens.legend.RankLegendSheet
 import pe.cazadores.ui.theme.CzIcons
@@ -57,12 +60,23 @@ fun DetailRoute(
     val state by viewModel.state.collectAsStateWithLifecycle()
     var showLegend by rememberSaveable { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
+    val requestStoreReview = rememberStoreReviewRequester()
     LaunchedEffect(viewModel) {
         viewModel.eventFlow.collect { event ->
             when (event) {
-                is DetailEvent.FavoriteChanged -> snackbar.showSnackbar(
-                    getString(if (event.saved) Res.string.detail_saved_msg else Res.string.detail_removed_msg),
-                )
+                is DetailEvent.FavoriteChanged -> {
+                    // D45: un segundo después del aviso de guardado, para que se vea que la acción funcionó.
+                    if (event.askReview) {
+                        launch {
+                            delay(REVIEW_DELAY_MS)
+                            viewModel.onReviewRequested()
+                            requestStoreReview()
+                        }
+                    }
+                    snackbar.showSnackbar(
+                        getString(if (event.saved) Res.string.detail_saved_msg else Res.string.detail_removed_msg),
+                    )
+                }
             }
         }
     }
@@ -117,7 +131,9 @@ fun DetailRoute(
                 waitingAd = true
                 scope.launch {
                     try {
-                        if (ads.showRewardedForShare().allowsShare()) sharing = true
+                        val outcome = ads.showRewardedForShare()
+                        if (outcome != RewardedOutcome.FAILED) viewModel.onRewardedShown()
+                        if (outcome.allowsShare()) sharing = true
                     } finally {
                         waitingAd = false
                     }
@@ -198,3 +214,5 @@ fun DetailScreen(
         }
     }
 }
+
+private const val REVIEW_DELAY_MS = 1_000L

@@ -3,6 +3,9 @@ package pe.cazadores.ui.screens
 import app.cash.turbine.test
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -22,6 +25,7 @@ import pe.cazadores.domain.usecase.GetHomeStatsUseCase
 import pe.cazadores.domain.usecase.GetTopWantedUseCase
 import pe.cazadores.domain.usecase.IsFavoriteUseCase
 import pe.cazadores.domain.usecase.ObserveFavoritesUseCase
+import pe.cazadores.domain.usecase.ObservePadronVersionUseCase
 import pe.cazadores.domain.usecase.SearchCriminalsUseCase
 import pe.cazadores.domain.usecase.ToggleFavoriteUseCase
 import pe.cazadores.testing.FakeCatalogRepository
@@ -30,6 +34,8 @@ import pe.cazadores.testing.FakeFavoritesRepository
 import pe.cazadores.testing.criminal
 import pe.cazadores.ui.screens.detail.DetailContent
 import pe.cazadores.ui.screens.detail.DetailViewModel
+import pe.cazadores.domain.usecase.ReviewPromptUseCase
+import pe.cazadores.testing.FakeReviewRepository
 import pe.cazadores.ui.screens.home.HomeViewModel
 import pe.cazadores.ui.screens.saved.SavedViewModel
 import pe.cazadores.ui.screens.search.SearchViewModel
@@ -111,7 +117,7 @@ class ViewModelsTest {
 
     @Test fun detailNotFoundAndFavoriteToggle() = runTest(dispatcher) {
         criminals.detailResult = AppResult.Failure(DataError.NotFound)
-        val notFound = DetailViewModel("X", GetCriminalDetailUseCase(criminals, favorites), IsFavoriteUseCase(favorites), toggle(), TimeProvider { 0 }, GetRewardPositionUseCase(criminals))
+        val notFound = DetailViewModel("X", GetCriminalDetailUseCase(criminals, favorites), IsFavoriteUseCase(favorites), toggle(), TimeProvider { 0 }, GetRewardPositionUseCase(criminals), ReviewPromptUseCase(FakeReviewRepository(), favorites, TimeProvider { 0 }))
         notFound.state.test {
             skipItems(1)
             advanceUntilIdle()
@@ -120,7 +126,7 @@ class ViewModelsTest {
 
         criminals.detailResult = AppResult.Success(criminal("D", crimes = listOf("SICARIATO")), dataAtMillis = 42)
         criminals.positionResult = pe.cazadores.domain.model.RewardPosition(rank = 3, tiedWith = 1, total = 649)
-        val vm = DetailViewModel("D", GetCriminalDetailUseCase(criminals, favorites), IsFavoriteUseCase(favorites), toggle(), TimeProvider { 0 }, GetRewardPositionUseCase(criminals))
+        val vm = DetailViewModel("D", GetCriminalDetailUseCase(criminals, favorites), IsFavoriteUseCase(favorites), toggle(), TimeProvider { 0 }, GetRewardPositionUseCase(criminals), ReviewPromptUseCase(FakeReviewRepository(), favorites, TimeProvider { 0 }))
         vm.state.test {
             advanceUntilIdle()
             val loaded = expectMostRecentItem()
@@ -131,6 +137,27 @@ class ViewModelsTest {
             vm.onToggleFavorite()
             advanceUntilIdle()
             assertTrue(expectMostRecentItem().isFavorite)
+        }
+    }
+
+    @Test fun detailAsksReviewOnlyWhenSaving() = runTest(dispatcher) {
+        listOf("A", "B").forEach { favorites.save(criminal(it)) }
+        criminals.detailResult = AppResult.Success(criminal("D"), dataAtMillis = 0)
+        val review = FakeReviewRepository(pe.cazadores.domain.repository.ReviewStats(firstOpenAt = 0, lastAskedAt = null))
+        val day = 86_400_000L
+        val vm = DetailViewModel("D", GetCriminalDetailUseCase(criminals, favorites), IsFavoriteUseCase(favorites), toggle(), TimeProvider { 0 }, GetRewardPositionUseCase(criminals), ReviewPromptUseCase(review, favorites, TimeProvider { 3 * day }))
+        vm.eventFlow.test {
+            advanceUntilIdle()
+            vm.onToggleFavorite()
+            advanceUntilIdle()
+            assertEquals(pe.cazadores.ui.screens.detail.DetailEvent.FavoriteChanged(saved = true, askReview = true), awaitItem())
+            assertEquals(null, review.stats.lastAskedAt, "Se anota al pedirla, no al decidir")
+            vm.onToggleFavorite()
+            advanceUntilIdle()
+            assertEquals(pe.cazadores.ui.screens.detail.DetailEvent.FavoriteChanged(saved = false, askReview = false), awaitItem())
+            vm.onReviewRequested()
+            advanceUntilIdle()
+            assertEquals(3 * day, review.stats.lastAskedAt)
         }
     }
 
@@ -146,8 +173,20 @@ class ViewModelsTest {
         }
     }
 
-    private fun homeVm(time: TimeProvider = TimeProvider { 42 }) =
-        HomeViewModel(GetTopWantedUseCase(criminals), GetHomeStatsUseCase(criminals), time)
+    private fun homeVm(time: TimeProvider = TimeProvider { 42 }, padron: Flow<Int> = emptyFlow()) =
+        HomeViewModel(GetTopWantedUseCase(criminals), GetHomeStatsUseCase(criminals), time, ObservePadronVersionUseCase(padron))
+
+    @Test fun homeReloadsWhenANewPadronArrives() = runTest(dispatcher) {
+        val padron = MutableStateFlow(1)
+        val vm = homeVm(padron = padron)
+        advanceUntilIdle()
+        assertEquals(1, criminals.topLimits.size, "La versión que ya había no recarga")
+        criminals.topResult = AppResult.Success(listOf(criminal("NUEVO")))
+        padron.value = 2
+        advanceUntilIdle()
+        assertEquals(2, criminals.topLimits.size)
+        assertEquals(listOf("NUEVO"), vm.state.value.top.map { it.hash })
+    }
 
     @Test fun homeCapsMostWantedToSix() = runTest(dispatcher) {
         criminals.topResult = AppResult.Success(List(10) { criminal("T$it") })

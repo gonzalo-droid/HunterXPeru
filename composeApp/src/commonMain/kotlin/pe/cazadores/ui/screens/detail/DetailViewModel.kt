@@ -22,6 +22,7 @@ import pe.cazadores.domain.repository.TimeProvider
 import pe.cazadores.domain.usecase.GetCriminalDetailUseCase
 import pe.cazadores.domain.usecase.GetRewardPositionUseCase
 import pe.cazadores.domain.usecase.IsFavoriteUseCase
+import pe.cazadores.domain.usecase.ReviewPromptUseCase
 import pe.cazadores.domain.usecase.ToggleFavoriteUseCase
 
 sealed interface DetailContent {
@@ -47,7 +48,8 @@ data class DetailUiState(
 )
 
 sealed interface DetailEvent {
-    data class FavoriteChanged(val saved: Boolean) : DetailEvent
+    /** [askReview]: pedir la reseña de la tienda después de confirmar el guardado (D45). */
+    data class FavoriteChanged(val saved: Boolean, val askReview: Boolean = false) : DetailEvent
 }
 
 class DetailViewModel(
@@ -57,6 +59,7 @@ class DetailViewModel(
     private val toggleFavorite: ToggleFavoriteUseCase,
     private val time: TimeProvider,
     private val getPosition: GetRewardPositionUseCase,
+    private val reviewPrompt: ReviewPromptUseCase,
 ) : ViewModel() {
 
     private val content = MutableStateFlow<DetailContent>(DetailContent.Loading)
@@ -79,8 +82,16 @@ class DetailViewModel(
         val loaded = content.value as? DetailContent.Loaded ?: return
         viewModelScope.launch {
             val saved = toggleFavorite(loaded.criminal)
-            events.send(DetailEvent.FavoriteChanged(saved))
+            events.send(DetailEvent.FavoriteChanged(saved, askReview = saved && reviewPrompt.shouldAskAfterSave()))
         }
+    }
+
+    /** Se vio un anuncio bonificado: en esta sesión ya no se pide la reseña. */
+    fun onRewardedShown() = reviewPrompt.noteAdShown()
+
+    /** La pantalla va a pedir la ventana de reseña: recién aquí cuenta como pedida (120 días sin volver a pedir). */
+    fun onReviewRequested() {
+        viewModelScope.launch { reviewPrompt.markAsked() }
     }
 
     fun onOpenReport() {

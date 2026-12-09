@@ -51,6 +51,17 @@ interface SettingsRepository {
     suspend fun setThemeMode(mode: ThemeMode)
 }
 
+/** Lo que se guarda para decidir cuándo pedir una reseña (D45). Fechas en epoch millis. */
+data class ReviewStats(val firstOpenAt: Long?, val lastAskedAt: Long?)
+
+interface ReviewRepository {
+    suspend fun stats(): ReviewStats
+
+    /** Solo anota la primera apertura: si ya hay fecha, no la pisa. */
+    suspend fun markFirstOpen(nowMillis: Long)
+    suspend fun markAsked(nowMillis: Long)
+}
+
 /** Estado de la conexión (expect/actual por plataforma). */
 interface NetworkMonitor {
     val isOnline: Flow<Boolean>

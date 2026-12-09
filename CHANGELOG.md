@@ -9,7 +9,15 @@ su alias del version catalog (`room-version de 2.8.4 a 2.8.5`).
 
 ## [Unreleased]
 
-## [2.0.3] - <!-- TODO: fecha de publicación -->
+## [2.0.4] - 2026-12-08
+
+### Added
+- Al tener tres carteles guardados (y con 2 días de uso) se pide la reseña con la ventana nativa de App Store o Google Play, como mucho una vez cada 120 días y nunca justo después de un anuncio
+
+### Fixed
+- Inicio se actualiza en cuanto llega el padrón semanal nuevo; antes seguía mostrando el anterior (total y fecha) hasta volver a abrir la app
+
+## [2.0.3] - 2026-12-01
 
 ### Added
 - Los carteles guardados se actualizan con cada padrón nuevo (monto, datos y foto) y muestran "Ya no figura en el padrón" cuando la persona sale de la lista, sin borrarlos
@@ -29,6 +37,6 @@ su alias del version catalog (`room-version de 2.8.4 a 2.8.5`).
 - Las fuentes oficiales (recompensas.pe y gob.pe/mininter) se abren en el navegador dentro de la app en vez de la vista web con JavaScript (D42)
 - El cartel y "Compartir la app" llevan un solo enlace de descarga (nekodojo.app/apps/peruxhunter/download) que abre la tienda de cada teléfono
 
-## [2.0.2] - <!-- TODO: fecha de publicación de la 2.0.2 -->
+## [2.0.2] - sin publicar (las tiendas pasaron de la 2.0.1 a la 2.0.3)
 
 - Primera versión registrada en este archivo; los cambios anteriores están en `docs/DECISIONES.md` (D1–D38).
